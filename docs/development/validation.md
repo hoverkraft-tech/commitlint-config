@@ -4,10 +4,23 @@ Use Node.js 24 or later, npm, and Docker for the shared linter. The maintained
 dependency versions live in `package.json` and `package-lock.json`.
 
 ```bash
-npm ci --ignore-scripts
-npm test
+make setup
+make test
 make lint
 ```
+
+Run `make help` to list targets and `make lint-fix` to apply supported fixes.
+Both lint targets use the pinned Hoverkraft Super-Linter image from `Dockerfile`,
+with the host user and group IDs. Pass a path filter to check selected files:
+
+```bash
+make lint 'docs/'
+make lint-fix 'README.md'
+```
+
+Separate `main-ci.yml` and `pull-request-ci.yml` entrypoints call `__shared-ci.yml`.
+Only their repeated wiring is excluded from duplication detection; workflow
+syntax, security and pinning checks still apply to both files.
 
 Edit `index.json` to change the policy. `.commitlintrc.json` and the policy tests
 load that source. Keep tests focused on accepted messages, blocking errors, style
