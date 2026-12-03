@@ -1,0 +1,50 @@
+name: Common Continuous Integration tasks
+
+on:
+  workflow_call:
+    outputs:
+      package-tarball-artifact-id:
+        description: The validated npm package tarball artifact
+        value: ${{ jobs.nodejs.outputs.package-tarball-artifact-id }}
+
+permissions: {}
+
+jobs:
+  lint:
+    name: linter
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      packages: read
+      pull-requests: write
+      security-events: write
+      statuses: write
+    with:
+      comment: false
+
+  nodejs:
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@191d7230d57982bfc11d57f68b005f386a6d7fbf # 3.1.1
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+      pull-requests: write
+      security-events: write
+    with:
+      build: ""
+      lint: ""
+      code-ql: ""
+      test: '{"comment":false,"report-group":"nodejs","report-file":"junit.xml"}'
+      package: '{"test-project":"test/consumer","tests":"npm test"}'
+
+  reports:
+    needs: [lint, nodejs]
+    if: always()
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/ci-reports.yml@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      job-results: ${{ toJSON(needs) }}

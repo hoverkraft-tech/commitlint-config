@@ -1,0 +1,11 @@
+{
+	"name": "commitlint-config-consumer",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"test": "echo 'build(deps): Bump a dependency' | commitlint --verbose"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "21.2.4"
+	}
+}

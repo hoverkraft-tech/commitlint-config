@@ -1,0 +1,6 @@
+{
+	"threshold": 0,
+	"reporters": ["consoleFull"],
+	"ignore": ["**/.git/**", "**/node_modules/**", "**/package-lock.json"],
+	"absolute": true
+}
