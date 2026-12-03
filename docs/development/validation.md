@@ -3,6 +3,26 @@
 Use Node.js 24 or later, npm, and Docker for the shared linter. The maintained
 dependency versions live in `package.json` and `package-lock.json`.
 
+## Dev container
+
+Open the repository in Visual Studio Code and select **Dev Containers: Reopen in Container**.
+The [configuration](../../.devcontainer/devcontainer.json) follows Hoverkraft's
+Debian, Zsh, Node.js, Docker-in-Docker and GitHub CLI setup. Node.js is fixed to major
+version 24, and `make setup` installs the locked project dependencies with lifecycle
+scripts disabled when the container is created. The editor runs as `vscode`.
+
+Docker-in-Docker supports `make lint` and `make lint-fix` inside the container.
+GitHub CLI includes `gh act` for local workflow execution. Feature versions and
+integrity hashes are recorded in `devcontainer-lock.json` and maintained by
+Dependabot. After changing features, regenerate the lockfile with the Dev Container
+CLI:
+
+```bash
+devcontainer upgrade --workspace-folder .
+```
+
+## Local checks
+
 ```bash
 make setup
 make test

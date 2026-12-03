@@ -2,6 +2,10 @@
 
 Shared Conventional Commits policy for commit messages and pull request titles.
 
+<div align="center">
+  <img src=".github/logo.svg" alt="Commitlint config logo" width="180" />
+</div>
+
 ---
 
 <!-- markdownlint-disable MD013 -->
