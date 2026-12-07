@@ -1,6 +1,6 @@
 {
 	"name": "@hoverkraft/commitlint-config",
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"description": "Shared Hoverkraft Conventional Commits policy for commits and pull request titles",
 	"main": "index.json",
 	"exports": "./index.json",
