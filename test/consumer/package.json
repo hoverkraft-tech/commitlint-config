@@ -6,6 +6,6 @@
 		"test": "echo 'build(deps): Bump a dependency' | commitlint --verbose"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "21.2.4"
+		"@commitlint/cli": "21.3.0"
 	}
 }
